@@ -1,4 +1,4 @@
-function [P,Q,D] = values(p,q)
+function [P,Q,D] = building_for_A(p,q)
 
 [I,J] = ndgrid(1:p, 1:p);
 %I holds the row number of the pixel
