@@ -1,0 +1,41 @@
+function [P,Q,D] = values(p,q)
+
+[I,J] = ndgrid(1:p, 1:p);
+%I holds the row number of the pixel
+%J holds the column number of the pixel
+P = [(J(:)-0.5)/p, 1-(I(:)-0.5)/p];
+%calculates every pixel center in every row and column using the equation
+%in the pdf. It is a nx2 matrix with the row number representing the pixel
+%number and the 1st column holds all the x coordinate centers and the 2nd
+%column holds all the y coordinate centers.Everything is divided by p in
+%order to convert into unit square units instead of pixels 
+%P is p² × 2, with one row per pixel (p² pixels) and two columns for the x and y coordinates.
+% 
+
+k = (1:q)';
+%counts from 1 to q and gives a list of the numbers and q is the value you
+%input so if q=20 it would be 1-20 and then it is transposed from 1xn into
+%nx1 
+t = (k-0.5)/q;      % positions along a side (k is already your column 1:q)
+z = zeros(q,1);     % column of zeros
+o = ones(q,1);      % column of ones
+
+side{1} = [t, z];   % bottom: x varies, y = 0
+side{2} = [o, t];   % right:  x = 1, y varies
+side{3} = [t, o];   % top:    x varies, y = 1
+side{4} = [z, t];   % left:   x = 0, y varies
+
+% all pairs of different sides, all q*q combinations on each
+[ia,ib] = ndgrid(1:q,1:q);
+Q = zeros(6*q^2,2);  D = Q;
+r = 0;
+for a = 1:3
+    for b = a+1:4
+        idx = r*q^2 + (1:q^2);
+        Q(idx,:) = side{a}(ia(:),:);
+        D(idx,:) = side{b}(ib(:),:);
+        r = r + 1;
+    end
+end
+end
+

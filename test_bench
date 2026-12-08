@@ -1,0 +1,8 @@
+load('Aref.mat') 
+[P,Q,D] = values(16,12);
+A = make_forward(P,Q,D,0.8);
+disp(norm(A - Aref.A,'fro'))  
+size(A), size(Aref.A)                 % should both be 864 x 256
+norm(A,'fro'), norm(Aref.A,'fro')     % similar size?
+fieldnames(Aref)                      % what else is stored in Aref?
+disp(norm(sortrows(A) - sortrows(Aref.A),'fro'))
