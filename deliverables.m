@@ -29,10 +29,9 @@ disp(norm(A4 - A4_hand))                     % want 0
 % Test 5: measure with nu = 0 returns y = Ax and v = 0
 [y5,v5] = measure([1 2; 3 4], [1; 1], 0);
 disp(y5')                                    % want 3 7
-disp(norm(v5))                               % want 0
+disp(norm(v5))                               % want 0okjay
 
-% 1. Check make_forward against the reference (bench, w = 0.8)
-
+%% 1. Check make_forward against the reference (bench, w = 0.8)
 [P,Q,D] = values(16,12);
 A = make_forward(P,Q,D,0.8);
 disp(norm(A - Aref.A,'fro'))                 % want below 1e-8
