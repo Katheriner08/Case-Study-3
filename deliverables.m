@@ -39,8 +39,7 @@ disp(y5')
 disp(norm(v5))                               
 %we would want 0 to vertify that the function is working properly 
 
-% 1. Check make_forward against the reference (bench, w = 0.8)
-
+%% 1. Check make_forward against the reference (bench, w = 0.8)
 [P,Q,D] = values(16,12);
 A = make_forward(P,Q,D,0.8);
 disp(norm(A - Aref.A,'fro'))                 % want below 1e-8
